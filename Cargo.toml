@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
 members = ["crates/lh5", "crates/core", "crates/render", "crates/app"]
+# Plain `cargo run` / `cargo build` mean the RGDraw program.
+default-members = ["crates/app"]
 
 [workspace.package]
 version = "1.0.0"
