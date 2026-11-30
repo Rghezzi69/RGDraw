@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:draw="urn:drawclone:svg:1"
+     width="21cm" height="29.7cm" viewBox="0 0 793.701 1122.52"
+     draw:version="1" draw:units="cm" draw:ruler-divisions="10" draw:rulers="true" draw:snap="false" draw:grid="false" draw:grid-spacing="18.898"
+     draw:margins="47.244 47.244 47.244 47.244" draw:reduce-to-fit="false">
+  <title>RGDraw text demo</title>
+  <defs>
+    <path id="dc-textpath-1" d="M250,810 C178.203,810 120,751.797 120,680 C120,608.203 178.203,550 250,550 C321.797,550 380,608.203 380,680 C380,751.797 321.797,810 250,810"/>
+    <path id="dc-textpath-2" d="M440,700 C520,560 600,840 760,660"/>
+  </defs>
+  <text x="408" y="90" font-family="sans-serif" font-size="37.333" font-weight="bold" text-anchor="middle" fill="#143c8c" xml:space="preserve"><tspan x="408" y="90">Text in RGDraw</tspan></text>
+  <text x="60" y="160" font-family="sans-serif" font-size="16" draw:wrap-width="300" fill="#1e1e28" xml:space="preserve"><tspan x="60" y="160">Paragraph text wraps at word boundaries</tspan><tspan x="60" y="179.2" draw:soft="true">within the width set in Change &gt;</tspan><tspan x="60" y="198.4" draw:soft="true">Paragraph, or the width of the box you</tspan><tspan x="60" y="217.6" draw:soft="true">drag with the Text tool.</tspan></text>
+  <text x="408" y="280" font-family="sans-serif" font-size="16" text-anchor="middle" draw:wrap-width="400" fill="#1e1e28" xml:space="preserve"><tspan x="408" y="280">Paragraph text wraps at word boundaries within the</tspan><tspan x="408" y="299.2" draw:soft="true">width set in Change &gt; Paragraph, or the width of the box</tspan><tspan x="408" y="318.4" draw:soft="true">you drag with the Text tool.</tspan></text>
+  <text x="756" y="400" font-family="sans-serif" font-size="16" text-anchor="end" draw:wrap-width="300" fill="#1e1e28" xml:space="preserve"><tspan x="756" y="400">Paragraph text wraps at word boundaries</tspan><tspan x="756" y="419.2" draw:soft="true">within the width set in Change &gt;</tspan><tspan x="756" y="438.4" draw:soft="true">Paragraph, or the width of the box you</tspan><tspan x="756" y="457.6" draw:soft="true">drag with the Text tool.</tspan></text>
+  <text font-family="sans-serif" font-size="21.333" text-anchor="middle" fill="#a01e3c" xml:space="preserve"><textPath xlink:href="#dc-textpath-1" startOffset="50%">Fit Text to Curve: round a circle</textPath></text>
+  <ellipse cx="250" cy="680" rx="110" ry="110" fill="none" stroke="#c8c8d2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text font-family="sans-serif" font-size="21.333" fill="#146e3c" xml:space="preserve"><textPath xlink:href="#dc-textpath-2" startOffset="0">and along any curve you draw</textPath></text>
+  <path d="M440,700 C520,560 600,840 760,660" fill="none" stroke="#c8c8d2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+</svg>

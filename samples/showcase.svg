@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:draw="urn:drawclone:svg:1"
+     width="21cm" height="29.7cm" viewBox="0 0 793.701 1122.52"
+     draw:version="1" draw:units="cm" draw:ruler-divisions="10" draw:rulers="true" draw:snap="false" draw:grid="false" draw:grid-spacing="18.898"
+     draw:margins="47.244 47.244 47.244 47.244" draw:reduce-to-fit="false">
+  <title>RGDraw showcase</title>
+  <metadata>
+    <draw:palette>
+      <draw:color value="#000000"/>
+      <draw:color value="#242424"/>
+      <draw:color value="#484848"/>
+      <draw:color value="#6d6d6d"/>
+      <draw:color value="#919191"/>
+      <draw:color value="#b6b6b6"/>
+      <draw:color value="#dadada"/>
+      <draw:color value="#ffffff"/>
+      <draw:color value="#800000"/>
+      <draw:color value="#804000"/>
+      <draw:color value="#807500"/>
+      <draw:color value="#008000"/>
+      <draw:color value="#007f80"/>
+      <draw:color value="#002a80"/>
+      <draw:color value="#400080"/>
+      <draw:color value="#800055"/>
+      <draw:color value="#cc0000"/>
+      <draw:color value="#cc6600"/>
+      <draw:color value="#ccbb00"/>
+      <draw:color value="#00cc00"/>
+      <draw:color value="#00cccc"/>
+      <draw:color value="#0044cc"/>
+      <draw:color value="#6600cc"/>
+      <draw:color value="#cc0088"/>
+      <draw:color value="#ff0000"/>
+      <draw:color value="#ff8000"/>
+      <draw:color value="#ffea00"/>
+      <draw:color value="#00ff00"/>
+      <draw:color value="#00ffff"/>
+      <draw:color value="#0055ff"/>
+      <draw:color value="#7f00ff"/>
+      <draw:color value="#ff00aa"/>
+      <draw:color value="#f76e6e"/>
+      <draw:color value="#f7b36e"/>
+      <draw:color value="#f7ec6e"/>
+      <draw:color value="#6ef76e"/>
+      <draw:color value="#6ef7f7"/>
+      <draw:color value="#6e9cf7"/>
+      <draw:color value="#b26ef7"/>
+      <draw:color value="#f76ec9"/>
+      <draw:color value="#f9c8c8"/>
+      <draw:color value="#f9e0c8"/>
+      <draw:color value="#f9f5c8"/>
+      <draw:color value="#c8f9c8"/>
+      <draw:color value="#c8f9f9"/>
+      <draw:color value="#c8d8f9"/>
+      <draw:color value="#e0c8f9"/>
+      <draw:color value="#f9c8e9"/>
+    </draw:palette>
+  </metadata>
+  <defs>
+    <marker id="dc-arrow-end-a01e1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" markerUnits="strokeWidth" orient="auto" overflow="visible"><path d="M0,0L10,5L0,10z" fill="#a01e1e"/></marker>
+    <marker id="dc-circle-start-a01e1e" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" markerUnits="strokeWidth" orient="auto" overflow="visible"><circle cx="5" cy="5" r="4" fill="#a01e1e"/></marker>
+    <linearGradient id="dc-grad-1" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#ffe600"/>
+      <stop offset="1" stop-color="#dc0050"/>
+    </linearGradient>
+    <radialGradient id="dc-grad-2" cx="0.5" cy="0.5" r="0.5" fx="0.35" fy="0.35">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#1e5ac8"/>
+    </radialGradient>
+    <pattern id="dc-hatch-diagonal-cross-0050a0-on-dcebff" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#dcebff"/><path d="M-1,9L9,-1M-1,1L1,-1M7,9L9,7M-1,-1L9,9M7,-1L9,1M-1,7L1,9" fill="none" stroke="#0050a0" stroke-width="1"/></pattern>
+    <marker id="dc-open-arrow-end-000000" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" markerUnits="strokeWidth" orient="auto" overflow="visible"><path d="M1,1L9,5L1,9" fill="none" stroke="#000000" stroke-width="1.5"/></marker>
+    <pattern id="dc-pattern-8142241818244281-96003c" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,0h1v1h-1zM7,0h1v1h-1zM1,1h1v1h-1zM6,1h1v1h-1zM2,2h1v1h-1zM5,2h1v1h-1zM3,3h2v1h-2zM3,4h2v1h-2zM2,5h1v1h-1zM5,5h1v1h-1zM1,6h1v1h-1zM6,6h1v1h-1zM0,7h1v1h-1zM7,7h1v1h-1z" fill="#96003c"/></pattern>
+  </defs>
+  <text draw:name="Title" x="408" y="80" font-family="sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#143c8c" xml:space="preserve"><tspan x="408" y="80">RGDraw showcase</tspan></text>
+  <rect x="60" y="130" width="140" height="90" fill="#e6463c" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="130" y="245" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="130" y="245">Rectangle</tspan></text>
+  <rect x="240" y="130" width="140" height="90" rx="20" ry="20" fill="#fac832" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="310" y="245" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="310" y="245">Rounded rectangle</tspan></text>
+  <ellipse cx="490" cy="175" rx="70" ry="45" fill="#50aa5a" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="490" y="245" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="490" y="245">Ellipse</tspan></text>
+  <polygon points="670,128 681.756,161.82 717.553,162.549 689.021,184.18 699.389,218.451 670,198 640.611,218.451 650.979,184.18 622.447,162.549 658.244,161.82" fill="#5a78dc" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10.43"/>
+  <text x="670" y="245" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="670" y="245">Polygon</tspan></text>
+  <line x1="60" y1="330" x2="200" y2="280" stroke="#a01e1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43" marker-start="url(#dc-circle-start-a01e1e)" draw:start="circle" marker-end="url(#dc-arrow-end-a01e1e)" draw:end="arrow"/>
+  <text x="130" y="360" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="130" y="360">Line with ends</tspan></text>
+  <polyline points="240,330 280,280 320,330 370,280" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="12 4 2 4" draw:dash="dash-dot" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43" marker-end="url(#dc-open-arrow-end-000000)" draw:end="open-arrow"/>
+  <text x="310" y="360" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="310" y="360">Dashed polyline</tspan></text>
+  <path d="M430,330 C440,250 500,360 550,285" draw:nodes="cc" fill="none" stroke="#7828a0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="490" y="360" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="490" y="360">Curve</tspan></text>
+  <path draw:kind="freehand" d="M610,310 Q620,310 630,285 Q640,285 650,310 Q660,310 670,285 Q680,285 690,310 Q700,310 710,285 Q720,285 730,310" fill="none" stroke="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="670" y="360" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="670" y="360">Freehand (hairline)</tspan></text>
+  <path draw:kind="pie" draw:cx="130" draw:cy="440" draw:rx="55" draw:ry="50" draw:start="30" draw:sweep="300" d="M130,440 L177.631,465 A55,50 0 0 1 75,440 A55,50 0 0 1 177.631,415 Z" fill="#f08c28" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="130" y="515" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="130" y="515">Pie</tspan></text>
+  <path draw:kind="arc" draw:cx="310" draw:cy="450" draw:rx="60" draw:ry="45" draw:start="180" draw:sweep="180" d="M250,450 A60,45 0 0 1 370,450" fill="none" stroke="#148ca0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="310" y="515" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="310" y="515">Arc</tspan></text>
+  <rect x="430" y="400" width="120" height="90" fill="url(#dc-hatch-diagonal-cross-0050a0-on-dcebff)" draw:fill="hatch" draw:hatch="diagonal-cross" draw:fill-color="#0050a0" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43" draw:background="#dcebff" draw:background-opaque="true"/>
+  <text x="490" y="515" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="490" y="515">Hatch fill</tspan></text>
+  <ellipse cx="670" cy="445" rx="60" ry="45" fill="url(#dc-pattern-8142241818244281-96003c)" draw:fill="pattern" draw:pattern="8142241818244281" draw:fill-color="#96003c" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="670" y="515" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="670" y="515">Bitmap pattern</tspan></text>
+  <rect x="60" y="560" width="140" height="90" rx="8" ry="8" fill="url(#dc-grad-1)" stroke="none" draw:line-color="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="130" y="675" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="130" y="675">Linear gradient</tspan></text>
+  <ellipse cx="310" cy="605" rx="50" ry="50" fill="url(#dc-grad-2)" stroke="none" draw:line-color="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="310" y="675" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="310" y="675">Radial gradient</tspan></text>
+  <rect transform="matrix(0.921061 -0.389418 0.665737 0.804235 -364.091 309.253)" x="440" y="575" width="100" height="60" fill="#3ca0dc" fill-opacity="0.627451" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  <text x="490" y="675" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="490" y="675">Rotated + slanted</tspan></text>
+  <g draw:name="Blend group" draw:blend-steps="3" draw:blend-reverse="false">
+    <ellipse cx="620" cy="605" rx="20" ry="20" fill="#2850dc" stroke="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+    <ellipse cx="645" cy="605" rx="26" ry="26" fill="#5a50af" stroke="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+    <ellipse cx="670" cy="605" rx="32" ry="32" fill="#8c5082" stroke="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+    <ellipse cx="695" cy="605" rx="38" ry="38" fill="#be5055" stroke="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+    <ellipse cx="720" cy="605" rx="44" ry="44" fill="#f05028" stroke="#000000" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10.43"/>
+  </g>
+  <text x="670" y="675" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#1e1e28" xml:space="preserve"><tspan x="670" y="675">Blend group</tspan></text>
+  <text x="60" y="760" font-family="sans-serif" font-size="15" font-style="italic" fill="#1e1e28" xml:space="preserve"><tspan x="60" y="760">Multi-line text, left justified.</tspan><tspan x="60" y="778">Saved as plain SVG with draw: extras.</tspan></text>
+</svg>

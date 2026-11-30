@@ -1,0 +1,9 @@
+[package]
+name = "lh5"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+authors.workspace = true
+description = "LHA -lh5- (LZSS + dynamic Huffman) decoder, as used by Micrografx MDA 1.1 'method 3' streams"
+
+[dependencies]

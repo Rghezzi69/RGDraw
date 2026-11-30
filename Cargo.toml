@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = ["crates/lh5", "crates/core", "crates/render", "crates/app"]
+
+[workspace.package]
+version = "1.0.0"
+authors = ["the RGDraw authors"]
+repository = "https://github.com/Rghezzi69/RGDraw"
+edition = "2021"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+rgdraw-core = { path = "crates/core" }
+rgdraw-render = { path = "crates/render" }
+kurbo = "0.13.1"
+tiny-skia = "0.12.0"
+roxmltree = "0.21"
+fontdb = "0.24"
+rustybuzz = "0.20"
+ttf-parser = "0.25"
+epaint_default_fonts = "0.37"
+svg2pdf = "0.13"
+usvg = "0.45"
+zune-jpeg = "0.4"
+eframe = { version = "0.37.0", features = ["glow"] }
+rfd = "0.18"
+
+[profile.dev.package."*"]
+opt-level = 2

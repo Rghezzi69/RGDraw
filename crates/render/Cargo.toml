@@ -1,0 +1,21 @@
+[package]
+name = "rgdraw-render"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Renderer, text engine, export and printing helpers for RGDraw"
+
+[dependencies]
+rgdraw-core.workspace = true
+kurbo.workspace = true
+tiny-skia.workspace = true
+fontdb.workspace = true
+rustybuzz.workspace = true
+ttf-parser.workspace = true
+epaint_default_fonts.workspace = true
+svg2pdf.workspace = true
+usvg.workspace = true
+zune-jpeg.workspace = true

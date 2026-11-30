@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=RGDraw
+GenericName=Vector Drawing
+Comment=Draw and edit SVG drawings (modelled on Micrografx Windows Draw 3.0)
+Exec=rgdraw %f
+Icon=rgdraw
+Terminal=false
+Categories=Graphics;VectorGraphics;
+MimeType=image/svg+xml;
+Keywords=draw;vector;svg;illustration;
+StartupWMClass=rgdraw

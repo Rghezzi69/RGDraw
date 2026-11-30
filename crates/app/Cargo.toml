@@ -1,0 +1,60 @@
+[package]
+name = "rgdraw"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Drawing program modelled on Micrografx Windows Draw 3.0, with SVG as its file format"
+
+[dependencies]
+rgdraw-core.workspace = true
+rgdraw-render.workspace = true
+eframe.workspace = true
+rfd.workspace = true
+# Reading the system clipboard when pasting into text (already used by eframe).
+arboard = { version = "3.7", default-features = false }
+
+# Debian/Ubuntu package: cargo install cargo-deb && cargo deb -p rgdraw
+[package.metadata.deb]
+maintainer = "the RGDraw authors <Rghezzi69@users.noreply.github.com>"
+copyright = "the RGDraw authors"
+extended-description = """A drawing program modelled on Micrografx Windows Draw 3.0, for drawing \
+and editing SVG files: shapes, curves, text, fills, blends, snapping and \
+alignment guides, PNG and PDF export, and printing."""
+section = "graphics"
+priority = "optional"
+# Loaded at run time (not seen by $auto): keyboard handling and OpenGL.
+depends = "$auto, libxkbcommon0, libxkbcommon-x11-0, libgl1, libegl1"
+assets = [
+    ["target/release/rgdraw", "usr/bin/", "755"],
+    ["../../packaging/linux/rgdraw.desktop", "usr/share/applications/", "644"],
+    ["../../packaging/icons/rgdraw.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["../../packaging/icons/rgdraw-16.png", "usr/share/icons/hicolor/16x16/apps/rgdraw.png", "644"],
+    ["../../packaging/icons/rgdraw-32.png", "usr/share/icons/hicolor/32x32/apps/rgdraw.png", "644"],
+    ["../../packaging/icons/rgdraw-48.png", "usr/share/icons/hicolor/48x48/apps/rgdraw.png", "644"],
+    ["../../packaging/icons/rgdraw-64.png", "usr/share/icons/hicolor/64x64/apps/rgdraw.png", "644"],
+    ["../../packaging/icons/rgdraw-128.png", "usr/share/icons/hicolor/128x128/apps/rgdraw.png", "644"],
+    ["../../packaging/icons/rgdraw-256.png", "usr/share/icons/hicolor/256x256/apps/rgdraw.png", "644"],
+    ["../../packaging/icons/rgdraw-512.png", "usr/share/icons/hicolor/512x512/apps/rgdraw.png", "644"],
+    ["../../samples/*.svg", "usr/share/rgdraw/samples/", "644"],
+    ["../../README.md", "usr/share/doc/rgdraw/", "644"],
+    ["../../LICENSE-MIT", "usr/share/doc/rgdraw/", "644"],
+    ["../../LICENSE-APACHE", "usr/share/doc/rgdraw/", "644"],
+]
+
+# Icon and version details in rgdraw.exe (build.rs; needs the Windows SDK's
+# resource compiler, which comes with the Visual Studio C++ build tools).
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_Xps",
+    "Win32_System_Memory",
+    "Win32_UI_Controls_Dialogs",
+] }

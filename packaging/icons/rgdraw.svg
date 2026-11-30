@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- rgdraw app icon (original design): a drawing tile with three shapes and a pen stroke -->
+  <rect x="12" y="12" width="232" height="232" rx="44" fill="#F7F4EC" stroke="#2D3A4F" stroke-width="10"/>
+  <rect x="40" y="112" width="104" height="104" rx="10" fill="#E2483D" stroke="#2D3A4F" stroke-width="8"/>
+  <circle cx="168" cy="92" r="52" fill="#F4B728" stroke="#2D3A4F" stroke-width="8"/>
+  <path d="M150 128 L214 214 L94 214 Z" fill="#2F6FD6" stroke="#2D3A4F" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M44 84 C 70 34, 96 104, 128 50" fill="none" stroke="#2D3A4F" stroke-width="10" stroke-linecap="round"/>
+</svg>
