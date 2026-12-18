@@ -14,7 +14,7 @@ rgdraw-render.workspace = true
 eframe.workspace = true
 rfd.workspace = true
 # Reading the system clipboard when pasting into text (already used by eframe).
-arboard = { version = "3.7", default-features = false }
+arboard = { version = "3.7", default-features = false, features = ["image-data"] }
 
 # Debian/Ubuntu package: cargo install cargo-deb && cargo deb -p rgdraw
 [package.metadata.deb]

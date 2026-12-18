@@ -5,7 +5,7 @@ members = ["crates/lh5", "crates/core", "crates/render", "crates/app"]
 default-members = ["crates/app"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 authors = ["the RGDraw authors"]
 repository = "https://github.com/Rghezzi69/RGDraw"
 edition = "2021"

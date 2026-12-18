@@ -2932,7 +2932,7 @@ dependencies = [
 
 [[package]]
 name = "rgdraw"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "arboard",
  "eframe",
@@ -2946,7 +2946,7 @@ dependencies = [
 
 [[package]]
 name = "rgdraw-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "kurbo 0.13.1",
  "roxmltree 0.21.2",
@@ -2954,7 +2954,7 @@ dependencies = [
 
 [[package]]
 name = "rgdraw-render"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "epaint_default_fonts",
  "fontdb 0.24.0",

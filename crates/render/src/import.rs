@@ -51,6 +51,19 @@ pub fn decode(bytes: &[u8]) -> Option<tiny_skia::Pixmap> {
     }
 }
 
+/// PNG bytes for a picture given as straight (not premultiplied) RGBA rows,
+/// as the system clipboard hands them over.
+pub fn png_from_rgba(width: u32, height: u32, rgba: &[u8]) -> Result<Vec<u8>, String> {
+    if rgba.len() != width as usize * height as usize * 4 {
+        return Err("the picture's size and data don't match".into());
+    }
+    let mut pm = tiny_skia::Pixmap::new(width, height).ok_or("the picture is empty or too large")?;
+    for (dst, src) in pm.pixels_mut().iter_mut().zip(rgba.chunks_exact(4)) {
+        *dst = tiny_skia::ColorU8::from_rgba(src[0], src[1], src[2], src[3]).premultiply();
+    }
+    pm.encode_png().map_err(|e| e.to_string())
+}
+
 pub fn base64_encode(data: &[u8]) -> String {
     const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::with_capacity(data.len().div_ceil(3) * 4);
@@ -129,5 +142,21 @@ mod tests {
         assert!(b.href.starts_with("data:image/jpeg;base64,/9j/"));
         // A truncated file fails cleanly rather than panicking.
         assert!(decode(&jpeg[..40]).is_none());
+    }
+
+    #[test]
+    fn clipboard_pixels_to_png() {
+        // 2 x 1: opaque red, half-transparent blue.
+        let rgba = [255, 0, 0, 255, 0, 0, 255, 128];
+        let png = png_from_rgba(2, 1, &rgba).unwrap();
+        assert_eq!(ImageFormat::detect(&png), Some(ImageFormat::Png));
+        let pm = decode(&png).unwrap();
+        assert_eq!((pm.width(), pm.height()), (2, 1));
+        let p = pm.pixel(1, 0).unwrap().demultiply();
+        assert_eq!((p.blue(), p.alpha()), (255, 128));
+        assert!(png_from_rgba(3, 3, &rgba).is_err());
+        // It goes into a drawing like an imported file.
+        let sym = bitmap_symbol(&png, &Page::default()).unwrap();
+        assert!(matches!(sym.kind, rgdraw_core::model::SymbolKind::Bitmap(_)));
     }
 }

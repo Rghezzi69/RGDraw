@@ -4,6 +4,7 @@
 mod app;
 mod assist;
 mod canvas;
+mod clipboard;
 mod editor;
 mod fills;
 mod print;

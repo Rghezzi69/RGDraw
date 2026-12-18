@@ -206,6 +206,23 @@ pointer while auto scroll was panning; Enter didn't close the Name dialog.
   treat ellipses as open shapes and left a seam in ellipse outlines at 3 o'clock.
 - 6 blend tests and 1 outline test.
 
+### 1.1.0: clipboard keys and pasting pictures
+
+- Ctrl+X, Ctrl+C and Ctrl+V cut, copy and paste in both key schemes. Draw 3 used
+  Ctrl+V for View Previous, so in the Classic scheme they did nothing (or changed
+  the view); View Previous is still on the View menu. Draw 3's Shift+Del,
+  Ctrl+Ins and Shift+Ins still work. The Edit menu shows the Ctrl keys.
+- Paste (menu or keys) takes a picture from the system clipboard when there is
+  one: it is placed at its natural size at 96 dpi (shrunk to fit inside the page
+  margins if bigger), centred in the window, selected and named "Pasted
+  picture", and stored inside the drawing as PNG, like File > Import.
+- Whatever was copied last is pasted: copying RGDraw objects clears the system
+  clipboard, so an older picture can't come back. On Windows the clipboard's PNG
+  or bitmap (DIBV5) format is read, which covers the Snipping Tool, screenshots,
+  Paint, browsers and Office.
+- Checked here with a stand-in program serving a PNG on the X clipboard: picture
+  pasted, then copy in RGDraw took the clipboard and the next paste was RGDraw's.
+
 ### Release 1.0.0: renamed RGDraw, published on GitHub
 
 - The app is now called RGDraw (program `rgdraw`, crates `rgdraw-core` and

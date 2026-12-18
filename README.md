@@ -23,7 +23,8 @@ open in browsers and other drawing programs too.
   and the grid; guides that line up edges and centres and match spacing and
   sizes as you move, draw and resize.
 - **Files**: SVG in and out, PNG and PDF export, PNG and JPEG pictures placed in
-  drawings, printing (Print Page and Print View).
+  drawings or pasted from the clipboard (Ctrl+V), printing (Print Page and Print
+  View).
 - Metric (A4, centimetres) by default; inches and other page sizes available.
 
 ![Alignment guides showing equal spacing](docs/screenshots/guides.png)

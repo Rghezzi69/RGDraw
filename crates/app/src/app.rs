@@ -203,6 +203,7 @@ pub struct DrawApp {
     rulers_dialog: Option<Rulers>,
     printing: print::Printing,
     print_request: Option<print::Request>,
+    system_clipboard: crate::clipboard::SystemClipboard,
     /// Preferences as last written to the settings file.
     saved_prefs: Prefs,
     assist_dialog: Option<AssistDialog>,
@@ -248,6 +249,7 @@ impl DrawApp {
             assist_dialog: None,
             printing: print::Printing::default(),
             print_request: None,
+            system_clipboard: crate::clipboard::SystemClipboard::default(),
             warnings: Vec::new(),
             status: String::new(),
             pending: None,
@@ -325,6 +327,7 @@ impl DrawApp {
         if self.has_selection() {
             let sel = self.editor.selection.clone();
             self.editor.clipboard = edit::copy(&self.doc, &sel);
+            self.system_clipboard.clear();
             self.command(|d, s| {
                 edit::delete(d, s);
                 s.clear();
@@ -335,14 +338,38 @@ impl DrawApp {
     fn copy(&mut self) {
         if self.has_selection() {
             self.editor.clipboard = edit::copy(&self.doc, &self.editor.selection);
+            self.system_clipboard.clear();
             self.status = format!("Copied {} symbol(s)", self.editor.clipboard.len());
         }
     }
 
+    /// Paste what was copied last: a picture from another program, or RGDraw
+    /// objects (see clipboard.rs).
     fn paste(&mut self) {
-        if !self.editor.clipboard.is_empty() {
+        if let Some(png) = self.system_clipboard.picture() {
+            match rgdraw_render::import::bitmap_symbol(&png, &self.doc.page) {
+                Ok(mut sym) => {
+                    // In the middle of what's on screen.
+                    let view = self.canvas.rect();
+                    let centre = self.canvas.to_page(view.center());
+                    if let Some(b) = sym.bounds(rgdraw_core::kurbo::Affine::IDENTITY) {
+                        sym.transform = rgdraw_core::kurbo::Affine::translate(centre - b.center()) * sym.transform;
+                    }
+                    sym.name = Some("Pasted picture".into());
+                    self.command(|d, s| {
+                        d.symbols.push(sym);
+                        *s = vec![d.symbols.len() - 1];
+                    });
+                    self.set_tool(Tool::Select);
+                    self.status = "Pasted a picture".into();
+                }
+                Err(e) => self.error = Some(format!("Couldn't paste the picture:\n{e}")),
+            }
+        } else if !self.editor.clipboard.is_empty() {
             let clip = self.editor.clipboard.clone();
             self.command(|d, s| *s = edit::paste(d, &clip, rgdraw_core::kurbo::Vec2::ZERO));
+        } else {
+            self.status = "Nothing to paste: copy some objects or a picture first".into();
         }
     }
 
@@ -779,18 +806,12 @@ impl DrawApp {
                 if pressed(CTRL, Key::Z) {
                     self.set_tool(Tool::Zoom);
                 }
-                if pressed(CTRL, Key::V) {
-                    self.view_action(ViewAction::Previous);
-                }
             }
             Shortcuts::Modern => {
                 for (m, k, c) in [
                     (CMD | SHIFT, Key::Z, Cmd::Redo),
                     (CMD, Key::Z, Cmd::Undo),
                     (CMD, Key::Y, Cmd::Redo),
-                    (CMD, Key::X, Cmd::Cut),
-                    (CMD, Key::C, Cmd::Copy),
-                    (CMD, Key::V, Cmd::Paste),
                     (CMD, Key::A, Cmd::SelectAll),
                 ] {
                     if pressed(m, k) {
@@ -853,6 +874,12 @@ impl DrawApp {
             (SHIFT, Key::Delete, Cmd::Cut),
             (CTRL, Key::Insert, Cmd::Copy),
             (SHIFT, Key::Insert, Cmd::Paste),
+            // The modern clipboard keys work in both schemes (Draw 3's Ctrl+V
+            // for View Previous gave way to Paste; Previous View is on the
+            // View menu).
+            (CMD, Key::X, Cmd::Cut),
+            (CMD, Key::C, Cmd::Copy),
+            (CMD, Key::V, Cmd::Paste),
             (CMD, Key::D, Cmd::Duplicate),
             (NONE, Key::F2, Cmd::SelectAll),
             (NONE, Key::F5, Cmd::Group),
@@ -907,7 +934,9 @@ impl DrawApp {
         match c {
             Cmd::Undo => idle && self.editor.history.can_undo(),
             Cmd::Redo => idle && self.prefs.undo == UndoMode::MultiLevel && self.editor.history.can_redo(),
-            Cmd::Paste => idle && !self.editor.clipboard.is_empty(),
+            // The system clipboard may hold a picture, which is too slow to
+            // check every frame: Paste says so if there is nothing.
+            Cmd::Paste => idle,
             Cmd::SelectAll => idle && !self.doc.symbols.is_empty(),
             Cmd::Group => idle && n >= 2,
             Cmd::Ungroup => {
@@ -1097,9 +1126,9 @@ impl DrawApp {
                     self.item(ui, "Redo", k("", "Ctrl+Y"), Cmd::Redo);
                 }
                 ui.separator();
-                self.item(ui, "Cut", k("Shift+Del", "Ctrl+X"), Cmd::Cut);
-                self.item(ui, "Copy", k("Ctrl+Ins", "Ctrl+C"), Cmd::Copy);
-                self.item(ui, "Paste", k("Shift+Ins", "Ctrl+V"), Cmd::Paste);
+                self.item(ui, "Cut", "Ctrl+X", Cmd::Cut);
+                self.item(ui, "Copy", "Ctrl+C", Cmd::Copy);
+                self.item(ui, "Paste", "Ctrl+V", Cmd::Paste);
                 self.item(ui, "Delete", "Del", Cmd::Delete);
                 self.item(ui, "Duplicate", "Ctrl+D", Cmd::Duplicate);
                 ui.separator();
@@ -1232,9 +1261,13 @@ impl DrawApp {
                     ui.radio_value(
                         &mut self.prefs.shortcuts,
                         Shortcuts::Classic,
-                        "Classic (Ctrl+Z zoom, Ctrl+V previous view)",
+                        "Classic (Ctrl+Z zoom tool, Alt+Backspace undo)",
                     );
-                    ui.radio_value(&mut self.prefs.shortcuts, Shortcuts::Modern, "Modern (Ctrl+Z undo, Ctrl+V paste)");
+                    ui.radio_value(
+                        &mut self.prefs.shortcuts,
+                        Shortcuts::Modern,
+                        "Modern (Ctrl+Z undo, Ctrl+Y redo, Ctrl+A select all)",
+                    );
                 });
                 ui.menu_button("Undo", |ui| {
                     ui.radio_value(
@@ -2364,9 +2397,9 @@ const KEYS: &[(&str, &str, &str)] = &[
     ("New / Open / Save", "Ctrl+N / Ctrl+O / Ctrl+S", ""),
     ("Save As", "Ctrl+Shift+S", ""),
     ("Redraw", "F3", ""),
-    ("Zoom tool / View Previous", "Ctrl+Z / Ctrl+V", "classic keys"),
+    ("Zoom tool", "Ctrl+Z", "classic keys"),
     ("Undo / Redo", "Ctrl+Z / Ctrl+Y", "modern keys"),
-    ("Cut / Copy / Paste", "Ctrl+X / Ctrl+C / Ctrl+V", "modern keys"),
+    ("Cut / Copy / Paste (also pastes a copied picture)", "Ctrl+X / Ctrl+C / Ctrl+V", ""),
     ("Select All", "Ctrl+A", "modern keys"),
     ("Zoom in / out", "Ctrl+= / Ctrl+-", ""),
     ("Pan", "Wheel, middle drag, Space+drag", ""),
@@ -2407,6 +2440,7 @@ Selecting and arranging
 • Select tool: click a symbol; Shift+click adds or removes; drag a box around symbols; F2 selects all. Unfilled shapes are picked by their outline.
 • Drag to move, drag a handle to resize (Ctrl on a corner keeps proportions), arrow keys nudge.
 • Edit: Undo, Cut, Copy, Paste, Delete, Duplicate. Change: Align, Group/Ungroup, Order, Flip, Name.
+• Cut, Copy and Paste: Ctrl+X, Ctrl+C, Ctrl+V (or Draw 3's Shift+Del, Ctrl+Ins, Shift+Ins). Paste also takes a picture copied in another program (a screenshot, a picture from a web page or Paint) and puts it in the middle of the window; whatever was copied last is pasted.
 • Snapping and alignment guides (additions after TraceDraw, Preferences > Snapping and Guides): Snap to Objects (Alt+Z) catches nodes, intersections, midpoints, quadrants, tangents, perpendiculars, edges, centres and text baselines; Snap to page catches its corners, edge midpoints, centre and margins; Snap to Grid uses the grid spacing in Preferences > Rulers and Grid. Alignment guides (Shift+Alt+A) line up edges and centres with other symbols and the page, and match gaps and sizes, while you move, draw and resize. The status bar shows what is on; click it for the settings.
 • Rotate and Slant tools: click a symbol, then drag (Ctrl for 15° steps). Rotation is about the centre; Slant leans sideways or up and down depending on which way you first drag.
 • Reshape Points: drag a point; click the outline to add a point; right-click a point to delete, duplicate or cut the symbol there (Del and Ins work on the picked point). Rounded rectangles have a corner handle; pies and arcs have handles for their two angles.
